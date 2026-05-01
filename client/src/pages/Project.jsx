@@ -14,6 +14,7 @@ export default function Project() {
       const res = await API.get(`/tasks/${id}`);
       setTasks(res.data);
     } catch (err) {
+      console.error("Fetch tasks error:", err);
       setError("Unable to load tasks.");
     }
   };
@@ -31,9 +32,10 @@ export default function Project() {
 
   const updateStatus = async (taskId) => {
     try {
-      await API.put(`/tasks/${taskId}`, { status: "done" });
+      await API.put(`/tasks/${taskId}`, { status: "completed" });
       fetchTasks();
     } catch (err) {
+      console.error("Update task error:", err);
       setError("Unable to update task status.");
     }
   };
@@ -77,7 +79,7 @@ export default function Project() {
       <div className="task-grid">
         {tasks.length ? (
           tasks.map((task) => (
-            <div key={task._id} className={`card task-card ${task.status === "done" ? "done" : "pending"}`}>
+            <div key={task._id} className={`card task-card ${task.status === "completed" ? "done" : "pending"}`}>
               <div>
                 <h2>{task.title}</h2>
                 <p>Status: <strong>{task.status}</strong></p>
@@ -85,9 +87,9 @@ export default function Project() {
               <button
                 className="button button-secondary"
                 onClick={() => updateStatus(task._id)}
-                disabled={task.status === "done"}
+                disabled={task.status === "completed"}
               >
-                {task.status === "done" ? "Completed" : "Mark done"}
+                {task.status === "completed" ? "Completed" : "Mark done"}
               </button>
             </div>
           ))

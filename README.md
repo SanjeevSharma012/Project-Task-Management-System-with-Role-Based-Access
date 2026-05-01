@@ -136,13 +136,56 @@ npm start
 
 ## Environment Configuration
 
+### Backend (.env)
 Create a `.env` file in the `server` directory:
 ```
-MONGODB_URI=mongodb://localhost:27017/app_db
-JWT_SECRET=your_secret_key_here
-PORT=5000
+MONGO_URL=mongodb://localhost:27017/team_task_manager
+JWT_SECRET=your_super_secret_jwt_key_here
+PORT=8080
 NODE_ENV=development
 ```
+
+### Frontend (.env)
+Create a `.env` file in the `client` directory:
+```
+VITE_API_URL=http://localhost:8080/api
+```
+
+## Deployment
+
+### Railway Deployment
+
+#### Backend Deployment
+1. Go to [Railway.app](https://railway.app) and create an account
+2. Click "New Project" → "Deploy from GitHub repo"
+3. Connect your GitHub account and select this repository
+4. Railway will automatically detect the backend (server folder)
+5. In Railway dashboard, go to your backend service → Variables
+6. Add these environment variables:
+   - `MONGO_URL` - Your MongoDB connection string (use Railway's MongoDB plugin or external MongoDB)
+   - `JWT_SECRET` - A secure random string for JWT signing
+   - `NODE_ENV` - Set to `production`
+
+#### Frontend Deployment
+1. In Railway, add another service to the same project
+2. Select "Deploy from GitHub repo" again
+3. Choose the same repository
+4. Railway will detect the client folder
+5. In Railway dashboard, go to your frontend service → Variables
+6. Add this environment variable:
+   - `VITE_API_URL` - Your backend Railway URL + `/api` (e.g., `https://your-backend-url.railway.app/api`)
+
+#### MongoDB Setup
+- Use Railway's built-in MongoDB plugin, or
+- Use a cloud MongoDB service like MongoDB Atlas
+- Update the `MONGO_URL` in your backend environment variables
+
+### Vercel Deployment (Alternative)
+
+For Vercel deployment, you may need to:
+1. Deploy backend to Railway (as above)
+2. Deploy frontend to Vercel with the correct API URL
+3. Update `VITE_API_URL` to point to your Railway backend
 
 ## Development
 
@@ -181,3 +224,8 @@ MIT
 ---
 
 For more information, refer to the individual README files in `client/` and `server/` directories.
+
+
+Author
+Sanjeev Sharma
+
